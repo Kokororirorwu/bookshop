@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"> <!-- Кодировка UTF-8, чтобы корректно отображался русский текст -->
+    <title>Мой проект на Django</title>
+    <style>
+        /* Простые CSS-стили для аккуратного отступа и шрифта */
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .post { border-bottom: 1px solid #ccc; padding-bottom: 20px; margin-bottom: 20px; }
+        .date { color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>Список записей</h1>
+
+    <!-- Цикл for перебирает каждый пост из списка posts, который мы передали из views.py -->
+    {% for post in posts %}
+        <div class="post">
+            <!-- Двойные фигурные скобки выводят значение поля из базы данных -->
+            <h2>{{ post.title }}</h2>
+            <p class="date">Опубликовано: {{ post.created }}</p>
+            <!-- Фильтр |linebreaksbr превращает обычные переносы строк (Enter) в HTML-теги <br>, чтобы текст не слипался в одну строку -->
+            <p>{{ post.text|linebreaksbr }}</p>
+        </div>
+    
+    <!-- Блок empty сработает, если в базе данных пока нет ни одной записи -->
+    {% empty %}
+        <p>Записей пока нет. Добавьте их через админ-панель!</p>
+    
+    <!-- Обязательно закрываем цикл -->
+    {% endfor %}
+</body>
+</html>
